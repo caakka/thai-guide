@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thailand Travel Tips &amp; Guide — For Mi &amp; Lorenzo</title>
+  <meta name="description" content="Our favorite stops, honest reviews and practical tips for Bangkok, Chiang Mai, Koh Phi Phi and Krabi.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇹🇭</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #faf9f6;
+      color: #1c1917;
+    }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .day-link.active { background: #115e59; border-color: #115e59; color: #fff; }
+    .day-link.active span { color: #ccfbf1; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <header class="bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-teal-100 text-xs font-semibold tracking-wide mb-4">
+        🇹🇭 THAILAND TRAVEL TIPS &amp; RECOMMENDATIONS
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl">
+        Have an Amazing Trip to Thailand, Mi &amp; Lorenzo! ✨
+      </h1>
+      <p class="mt-4 text-teal-100/95 text-base sm:text-lg max-w-2xl leading-relaxed">
+        All our favorite stops, honest restaurant reviews, exact Google Maps pins, and practical local tips from our 12 days across <strong>Bangkok, Chiang Mai, Koh Phi Phi &amp; Krabi</strong>.
+      </p>
+      <p class="mt-3 text-teal-100/80 text-sm max-w-2xl">
+        Tip: use the bar below to jump to a day, see only food or nightlife, or search for anything (try “massage” or “airport”).
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3 no-print">
+        <button onclick="copyItineraryText()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-teal-950 font-semibold text-sm shadow-sm hover:bg-teal-50 transition">
+          📋 Copy all Maps links
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700/80 hover:bg-teal-700 text-white border border-white/15 font-semibold text-sm transition">
+          🖨️ Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky filter bar -->
+  <nav class="sticky top-0 z-30 bg-[#faf9f6]/95 backdrop-blur border-b border-stone-200/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 space-y-2">
+      <div class="flex items-center gap-2">
+        <div class="relative w-36 sm:w-64 shrink-0">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔎</span>
+          <input id="search" type="search" placeholder="Search stops…" autocomplete="off"
+                 class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/40">
+        </div>
+        <div id="regionChips" class="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        <span id="resultCount" class="hidden lg:inline ml-auto text-xs text-stone-500 whitespace-nowrap"></span>
+      </div>
+      <div id="typeChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      <div id="dayNav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </nav>
+
+  <main id="itinerary" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14"></main>
+
+  <footer class="border-t border-stone-200 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs text-stone-500 space-y-2">
+      <div>Made with love for <strong>Mi &amp; Lorenzo</strong> • Safe travels &amp; enjoy every moment in Thailand! 🇹🇭✨</div>
+      <div>A few photos marked 📷 come from Wikimedia Commons under free licenses; click the credit to see the original.</div>
+    </div>
+  </footer>
+
+  <button id="toTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top"
+          class="hidden no-print fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-teal-800 hover:bg-teal-900 text-white text-lg shadow-lg">↑</button>
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-2xl bg-stone-900 text-white text-sm font-medium shadow-xl"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
