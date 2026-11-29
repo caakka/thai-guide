@@ -32,7 +32,7 @@ itineraryData.forEach((day, i) => {
   day.places.forEach((p) => {
     const text = p.category + ' ' + p.name;
     p.types = TYPES.filter((t) => t.rx && t.rx.test(text)).map((t) => t.id);
-    p.favorite = FAVORITE_RX.test(text) || /10\/10|favorite/i.test(p.tip);
+    p.favorite = p.favorite || FAVORITE_RX.test(text) || /10\/10|favorite/i.test(p.tip);
   });
 });
 
@@ -227,9 +227,35 @@ function copyItineraryText() {
     day.places.forEach((p) => lines.push(`• #${p.step} ${p.name} (${p.time})${p.mapsUrl ? ' — ' + p.mapsUrl : ''}`));
     lines.push('');
   });
-  navigator.clipboard.writeText(lines.join('\n')).then(
-    () => showToast('Tips & Maps links copied!'),
-    () => showToast('Could not copy on this browser'));
+  const text = lines.join('\n');
+  // Clipboard API is blocked inside some embeds (e.g. Google Sites); fall back to execCommand.
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? 'Tips & Maps links copied!' : 'Could not copy on this browser');
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast('Tips & Maps links copied!'), fallback);
+  else fallback();
+}
+
+// Google Sites shows the page inside a sandboxed iframe where window.print() is
+// blocked, so open the guide in its own tab and print from there.
+function printGuide() {
+  if (window.self !== window.top) {
+    window.open(location.href.split(/[?#]/)[0] + '?print=1', '_blank');
+    return;
+  }
+  resetFilters();
+  // Lazy images outside the viewport would print blank; load them all first.
+  document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+  const pending = [...document.images].filter((i) => !i.complete)
+    .map((i) => new Promise((r) => { i.onload = i.onerror = r; }));
+  showToast('Preparing photos for printing…');
+  Promise.race([Promise.all(pending), new Promise((r) => setTimeout(r, 8000))]).then(() => window.print());
 }
 
 function showToast(msg) {
@@ -250,3 +276,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 render();
+
+if (new URLSearchParams(location.search).has('print')) {
+  window.addEventListener('load', () => setTimeout(printGuide, 300));
+}
