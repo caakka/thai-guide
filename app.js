@@ -163,12 +163,16 @@ function render() {
     `<div class="text-center py-16 text-stone-500"><div class="text-4xl mb-3">🔎</div>No stops match these filters.
       <button onclick="resetFilters()" class="block mx-auto mt-4 px-4 py-2 rounded-xl bg-teal-800 text-white text-sm font-semibold">Clear filters</button></div>`;
   document.getElementById('resultCount').textContent = `${shown} stop${shown === 1 ? '' : 's'}`;
+  // Hide the general tips while searching/filtering so results come first.
+  document.getElementById('before-you-go').classList.toggle('hidden', !!filtering);
   renderDayNav(days);
   renderChips();
 }
 
 function renderDayNav(days) {
-  document.getElementById('dayNav').innerHTML = days.map((d) =>
+  document.getElementById('dayNav').innerHTML =
+    `<a href="#before-you-go" data-anchor="before-you-go" class="day-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-teal-50 transition whitespace-nowrap">🧳 Tips</a>` +
+    days.map((d) =>
     `<a href="#${d.anchor}" data-anchor="${d.anchor}" class="day-link shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-teal-50 transition whitespace-nowrap">Day ${d.num} <span class="text-stone-400 font-medium">${esc(shortDate(d).split(', ')[1] || '')}</span></a>`
   ).join('');
   observeDays();
@@ -217,7 +221,7 @@ function observeDays() {
       });
     });
   }, { rootMargin: '-160px 0px -60% 0px' });
-  document.querySelectorAll('#itinerary section').forEach((s) => dayObserver.observe(s));
+  document.querySelectorAll('#before-you-go, #itinerary section').forEach((s) => dayObserver.observe(s));
 }
 
 function copyItineraryText() {
